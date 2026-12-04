@@ -33,3 +33,30 @@ html{color-scheme:light}body{transition:background .25s,color .25s;background:ra
 @media(max-width:850px){.footer-promo{flex-direction:column;align-items:stretch;gap:18px}.promo-actions{flex-direction:row;min-width:0}.promo-actions a{flex:1}}
 @media(max-width:560px){.navlinks{gap:6px}.theme-toggle{padding:8px;font-size:11px}.navlinks>a:first-of-type{display:none}.footer-promo{padding:19px 15px;margin:15px 0 8px;border-radius:16px}.footer-promo p{font-size:12px}.promo-actions{flex-direction:column;gap:8px}.promo-actions a{width:100%}.recommend-tag{display:block;width:max-content;margin:3px 0 0}.foot{padding:12px 0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* Interactive neon UI — CSS only, no additional dependencies */
+@property --viper-orbit{syntax:"<angle>";initial-value:0deg;inherits:false}
+:root{--neon:#078b57;--neon-tip:#56efac;--neon-halo:rgba(8,165,106,.22)}
+:root[data-theme=dark]{--neon:#36ed9c;--neon-tip:#c0ffe0;--neon-halo:rgba(54,237,156,.25)}
+.platform,.choice{position:relative;isolation:isolate;transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,border-color .24s,background .24s}
+.platform::after,.choice::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--viper-orbit),transparent 0deg,transparent 245deg,var(--neon) 305deg,var(--neon-tip) 345deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .2s}
+@keyframes viper-orbit{to{--viper-orbit:360deg}}
+.platform:focus-visible,.choice:focus-within{outline:2px solid var(--neon);outline-offset:3px}
+.platform-icon{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}
+.download-btn,.nav-cta,.promo-buy{position:relative;overflow:hidden}
+.download-btn::after,.nav-cta::after,.promo-buy::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.35) 50%,transparent 75%);transform:translateX(-130%)}
+@keyframes viper-shine{to{transform:translateX(130%)}}
+@media(hover:hover) and (pointer:fine){
+.platform:hover,.choice:hover{transform:translateY(-3px);box-shadow:0 8px 26px var(--neon-halo);border-color:var(--neon)}
+.platform:hover::after,.choice:hover::after{opacity:1;animation:viper-orbit 1.8s linear infinite}
+.platform:hover .platform-icon{transform:translateY(-2px) scale(1.09);box-shadow:0 4px 14px var(--neon-halo)}
+.download-btn:hover::after,.nav-cta:hover::after,.promo-buy:hover::after{animation:viper-shine .65s ease-out}
+}
+.platform:active,.download-btn:active,.nav-cta:active,.promo-buy:active,.theme-toggle:active{transform:scale(.97)}
+@keyframes viper-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.intro,.section-head,.platforms,.footer-promo{animation:viper-enter .45s ease-out both}
+.section-head{animation-delay:.06s}.platforms{animation-delay:.12s}.footer-promo{animation-delay:.18s}
+@keyframes viper-pulse{0%,100%{box-shadow:0 0 0 0 var(--neon-halo)}50%{box-shadow:0 0 0 4px transparent}}
+.status:not(.error) i{animation:viper-pulse 2s ease-in-out 3}
+@media(prefers-reduced-motion:reduce){.platform:hover,.choice:hover,.platform:hover .platform-icon,.platform:active,.download-btn:active,.nav-cta:active,.promo-buy:active,.theme-toggle:active{transform:none}.platform::after,.choice::after,.download-btn::after,.nav-cta::after,.promo-buy::after{animation:none!important;transition:none!important}}
